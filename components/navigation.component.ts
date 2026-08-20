@@ -1,15 +1,19 @@
-import { Page } from '@playwright/test';
+import { Locator, Page } from '@playwright/test';
 
 export class NavigationComponent {
-  constructor(private page: Page) {}
 
-  private menuButton = this.page.getByRole('button', {
-    name: 'Open Menu'
-  });
+  private menuButton: Locator;
+  private logoutLink: Locator;
 
-  private logoutLink = this.page.getByTestId(
-    'logout-sidebar-link'
-  );
+  constructor(private page: Page) {
+    this.menuButton = this.page.getByRole('button', {
+      name: 'Open Menu'
+    });
+
+    this.logoutLink = this.page.getByTestId(
+      'logout-sidebar-link'
+    );
+  }
 
   async openMenu() {
     await this.menuButton.click();

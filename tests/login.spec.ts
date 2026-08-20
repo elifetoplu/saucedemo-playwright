@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/fixture';
-import dotenv from 'dotenv';
+// import dotenv from 'dotenv';
 
-dotenv.config();
+// dotenv.config();
 
 test.describe('SauceDemo Login', () => {
 
